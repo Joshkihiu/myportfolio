@@ -56,3 +56,6 @@
 - TradingView opens `tradescreenshot.png` inside a draggable strategy window
 - Chrome now displays one live website at a time in a compact macOS browser window
 - Website previews support swipe navigation, arrows, and dot navigation to reduce memory use
+- Chrome is a compact 620×430 macOS browser window
+- It shows one live website preview at a time with arrows, dots, and swipe navigation
+- Removed the large website grid and internal scrollbar-heavy presentation
