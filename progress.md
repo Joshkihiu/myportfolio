@@ -31,6 +31,10 @@
 - Chrome uses the official Chrome logo in dock and Launchpad
 - Chrome browser window displays live lazy-loaded previews for Channel & Group Bio, 3D Butterfly, Joshua Kihiu, and Valentine Gift
 - Chrome title-bar controls are isolated above preview iframes
+- TradingView now uses the official brand icon in dock and Launchpad
+- Chrome listener is active for dock and Launchpad and opens one website preview at a time
+- Chrome supports arrows and dots; swipe navigation remains enabled
+- Strategy screenshot uses full contain fit inside the TradingView window
 
 ## Remaining Visual Work
 - Verify Terminal and Projects at the user's actual viewport sizes

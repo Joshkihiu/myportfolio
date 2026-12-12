@@ -586,3 +586,4 @@ minimizeStrategy.addEventListener("click", hideStrategy);
 maximizeStrategy.addEventListener("click", () => toggleWindowMaximize(strategyWindow));
 
 document.querySelectorAll("[data-app='tradingview']").forEach((control) => control.addEventListener("click", showStrategy));
+document.querySelectorAll("[data-app='chrome']").forEach((control) => control.addEventListener("click", showChrome));
