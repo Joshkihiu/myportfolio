@@ -74,3 +74,6 @@
 - Mobile widgets support double-tap to activate, then touch-drag to reposition
 - Mobile dock remains visible and scrollable for every app
 - Mobile Launchpad expands as a full app selector in a 3-column scrollable grid
+- Mobile dock is fixed at the safe bottom edge and remains horizontally scrollable without being clipped
+- Desktop dock uses absolute bottom positioning and overflow remains visible for hover magnification
+- Mobile clock is centered above Welcome without a card; desktop clock remains unchanged
