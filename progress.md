@@ -64,3 +64,9 @@
 - Added macOS-style loading screen to cover first-paint font and wallpaper shifts
 - Preloads Balcony-ja.png and the PunkKid/Rafika local fonts
 - Desktop reveals only after fonts and wallpaper finish loading, with a short minimum boot display
+
+## Android/Mobile Layout
+- Mobile layout keeps Welcome above the clock and Now Playing widgets
+- Calendar remains hidden on mobile while Time and Now Playing remain visible
+- Mobile dock remains visible at the bottom and scrolls horizontally for all apps
+- Verified at a 390×844 mobile viewport with no widget overlap

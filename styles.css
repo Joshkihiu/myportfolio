@@ -954,76 +954,71 @@ body.ready .macos-booter {
   body { overflow: hidden; }
   .mini-cal { display: none !important; }
   .desktop { overflow: hidden; padding-bottom: 0; }
-  .center-welcome { top: 39%; }
-  .center-date { top: calc(39% + 58px); }
+
+  .center-welcome {
+    top: 22%;
+    font-size: clamp(3.2rem, 13vw, 6.2rem);
+  }
+
+  .center-date {
+    top: calc(22% + 72px);
+  }
+
+  .clock-widget,
+  .player-card {
+    position: absolute !important;
+  }
+
+  .clock-widget {
+    left: 24px !important;
+    top: 31% !important;
+    width: min(250px, calc(100vw - 48px));
+  }
+
+  .player-card {
+    left: 24px !important;
+    top: 56% !important;
+    width: min(280px, calc(100vw - 48px));
+  }
+
   .dock {
+    width: calc(100% - 22px);
     overflow-x: auto;
     justify-content: flex-start;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
   }
+
+  .dock::-webkit-scrollbar { display: none; }
   .dock-item { flex: 0 0 44px; scroll-snap-align: center; }
-  .launchpad-panel { overflow: hidden; }
-  .launchpad-grid {
-    overflow-y: auto;
-    scroll-snap-type: y proximity;
-    -webkit-overflow-scrolling: touch;
-  }
-  .app-tile { scroll-snap-align: start; }
-
-  .chrome-window {
-    width: 94vw;
-    height: 70vh;
-  }
-
-  .chrome-address {
-    margin-left: 76px;
-    width: calc(100% - 84px);
-  }
-
-  .chrome-body {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
-
 @media (max-width: 620px) {
   .menu-left span:not(.strong) { display: none; }
   .menu-right i { display: none; }
   .menu-right { gap: 7px; }
-  .center-welcome { font-size: clamp(2.7rem, 15vw, 4.6rem); }
-  .center-date { top: calc(34% + 58px); font-size: 0.72rem; }
-  .dock-item:nth-child(6), .dock-item:nth-child(7) { display: none; }
-  .launchpad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  .chrome-window {
-    left: 3vw;
-    top: 44px;
-    width: 94vw;
-    height: calc(100vh - 140px);
-    transform: none;
+  .center-welcome {
+    top: 18%;
+    font-size: clamp(2.7rem, 15vw, 4.6rem);
   }
 
-  .chrome-address {
-    grid-template-columns: 18px 18px minmax(100px, 1fr);
+  .center-date {
+    top: calc(18% + 58px);
+    font-size: 0.72rem;
   }
 
-  .chrome-address i:nth-of-type(3) { display: none; }
-  .chrome-body { grid-template-columns: 1fr; }
-
-  .strategy-window {
-    left: 3vw;
-    top: 44px;
-    width: 94vw;
-    height: calc(100vh - 140px);
-    transform: none;
+  .clock-widget {
+    left: 18px !important;
+    top: 31% !important;
   }
 
-  .website-preview {
-    width: calc(100% - 54px);
+  .player-card {
+    left: 18px !important;
+    top: 52% !important;
   }
 
-  .website-nav {
-    top: 38%;
+  .launchpad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
