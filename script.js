@@ -364,29 +364,41 @@ function initializeWidgetLayout() {
 }
 
 function enableWidgetDragging() {
-  if (window.innerWidth < 1080) {
-    return;
-  }
-
   draggableWidgets.forEach((widget) => {
     let active = false;
     let offsetX = 0;
     let offsetY = 0;
+    let lastTap = 0;
 
-    widget.addEventListener("pointerdown", (event) => {
+    if (window.innerWidth < 1080) {
+      widget.dataset.mobileDrag = "false";
+    }
+
+    const startDrag = (event) => {
       if (event.target.closest("button, a, input")) return;
+
+      if (window.innerWidth < 1080 && widget.dataset.mobileDrag !== "true") {
+        const now = Date.now();
+        if (now - lastTap < 320) {
+          widget.dataset.mobileDrag = "true";
+          widget.classList.add("dragging");
+        }
+        lastTap = now;
+        return;
+      }
+
       active = true;
       widget.classList.add("dragging");
       widget.setPointerCapture(event.pointerId);
       const rect = widget.getBoundingClientRect();
       offsetX = event.clientX - rect.left;
       offsetY = event.clientY - rect.top;
-    });
+    };
+
+    widget.addEventListener("pointerdown", startDrag);
 
     widget.addEventListener("pointermove", (event) => {
-      if (!active) {
-        return;
-      }
+      if (!active) return;
 
       const desktopRect = desktopSurface.getBoundingClientRect();
       const maxX = desktopRect.width - widget.offsetWidth;
@@ -396,12 +408,14 @@ function enableWidgetDragging() {
       const nextY = event.clientY - desktopRect.top - offsetY;
 
       widget.style.left = `${Math.max(0, Math.min(nextX, maxX))}px`;
-      widget.style.top = `${Math.max(0, Math.min(nextY, maxY))}px`;
+      widget.style.top = `${Math.max(34, Math.min(nextY, maxY))}px`;
     });
 
-    widget.addEventListener("pointerup", () => {
+    widget.addEventListener("pointerup", (event) => {
+      if (!active) return;
       active = false;
       widget.classList.remove("dragging");
+      if (window.innerWidth < 1080) widget.dataset.mobileDrag = "false";
     });
   });
 }

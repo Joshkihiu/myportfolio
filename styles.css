@@ -998,18 +998,30 @@ body.ready .macos-booter {
   .menu-right { gap: 7px; }
 
   .center-welcome {
-    top: 18%;
+    top: 22%;
     font-size: clamp(2.7rem, 15vw, 4.6rem);
   }
 
   .center-date {
-    top: calc(18% + 58px);
+    top: calc(22% + 58px);
     font-size: 0.72rem;
   }
 
   .clock-widget {
     left: 18px !important;
-    top: 31% !important;
+    top: 9% !important;
+    width: min(250px, calc(100vw - 36px));
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .clock-widget .widget-title { display: none; }
+
+  .digital-time {
+    margin: 0;
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
   }
 
   .player-card {
@@ -1017,8 +1029,28 @@ body.ready .macos-booter {
     top: 52% !important;
   }
 
+  .launchpad {
+    position: fixed;
+    inset: 34px 0 0;
+  }
+
+  .launchpad-panel {
+    inset: 5% 3%;
+    min-height: 72vh;
+    border-radius: 16px;
+  }
+
   .launchpad-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(84px, 1fr));
+    max-height: calc(72vh - 86px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dock {
+    bottom: 8px;
+    height: 62px;
   }
 }
 

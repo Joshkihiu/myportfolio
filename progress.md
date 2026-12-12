@@ -70,3 +70,7 @@
 - Calendar remains hidden on mobile while Time and Now Playing remain visible
 - Mobile dock remains visible at the bottom and scrolls horizontally for all apps
 - Verified at a 390×844 mobile viewport with no widget overlap
+- Mobile clock sits above Welcome without a card; desktop clock layout remains unchanged
+- Mobile widgets support double-tap to activate, then touch-drag to reposition
+- Mobile dock remains visible and scrollable for every app
+- Mobile Launchpad expands as a full app selector in a 3-column scrollable grid
