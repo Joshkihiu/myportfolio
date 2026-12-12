@@ -94,7 +94,10 @@
             <i class="bi bi-linkedin dock-icon dock-linkedin"></i>
           </a>
           <button class="dock-item" data-app="chrome" aria-label="Chrome" title="Websites">
-            <i class="bi bi-browser-chrome dock-icon dock-chrome"></i>
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg" alt="" />
+          </button>
+          <button class="dock-item" data-app="tradingview" aria-label="TradingView" title="TradingView">
+            <i class="bi bi-bar-chart-line-fill dock-icon dock-trading"></i>
           </button>
         </footer>
 
@@ -113,7 +116,8 @@
               <button class="app-tile" data-app="aftereffects"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/premierepro/premierepro-original.svg" alt="" /><span>After Effects</span></button>
               <button class="app-tile" data-app="capcut"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/aftereffects/aftereffects-original.svg" alt="" /><span>CapCut</span></button>
               <a class="app-tile" href="https://www.linkedin.com/in/joshuakihiu" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin launcher-icon launcher-linkedin"></i><span>LinkedIn</span></a>
-              <button class="app-tile" data-app="chrome"><i class="bi bi-browser-chrome launcher-icon launcher-chrome"></i><span>Chrome</span></button>
+              <button class="app-tile" data-app="chrome"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg" alt="" /><span>Chrome</span></button>
+              <button class="app-tile" data-app="tradingview"><i class="bi bi-bar-chart-line-fill launcher-icon launcher-trading"></i><span>TradingView</span></button>
             </div>
             <button id="closeDrawerBtn" class="close-launchpad" aria-label="Close launchpad"><i class="bi bi-x-lg"></i></button>
           </div>
@@ -170,6 +174,20 @@
           </header>
           <div class="chrome-toolbar"><span>Portfolio Browser</span></div>
           <div class="chrome-body" id="chromeBody"></div>
+        </section>
+
+        <section class="strategy-window" id="strategyWindow" hidden role="dialog" aria-modal="true" aria-label="Trading strategy">
+          <header class="strategy-topbar">
+            <div class="traffic-lights">
+              <button class="light red" id="closeStrategy" aria-label="Close strategy"></button>
+              <button class="light yellow" id="minimizeStrategy" aria-label="Minimize strategy"></button>
+              <button class="light green" id="maximizeStrategy" aria-label="Maximize strategy"></button>
+            </div>
+            <p>Trading Strategy</p>
+          </header>
+          <div class="strategy-body">
+            <img src="tradescreenshot.png" alt="Screenshot of Josh's coded trading strategy" />
+          </div>
         </section>
       </section>
     </main>

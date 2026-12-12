@@ -38,6 +38,11 @@ const closeChrome = document.getElementById("closeChrome");
 const minimizeChrome = document.getElementById("minimizeChrome");
 const maximizeChrome = document.getElementById("maximizeChrome");
 
+const strategyWindow = document.getElementById("strategyWindow");
+const closeStrategy = document.getElementById("closeStrategy");
+const minimizeStrategy = document.getElementById("minimizeStrategy");
+const maximizeStrategy = document.getElementById("maximizeStrategy");
+
 const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 let terminalDirectory = "~";
@@ -252,20 +257,70 @@ function hideProjects() {
   projectsWindow.hidden = true;
 }
 
+function showStrategy() {
+  strategyWindow.hidden = false;
+  hideDrawer();
+  bringWindowToFront(strategyWindow);
+}
+
+function hideStrategy() {
+  strategyWindow.hidden = true;
+}
+
 const builtWebsites = [
-  ["3D Website", "https://github.com/Joshkihiu/3dwebsite", "#26364f", "3D"],
-  ["Dreamland", "https://github.com/Joshkihiu/dreamland", "#d18b68", "Dream"],
-  ["Portfolio 2", "https://github.com/Joshkihiu/portfolio2", "#425f78", "Portfolio"],
-  ["KyU Public", "https://github.com/Joshkihiu/KyUpublic", "#3a6c63", "KyU"],
-  ["Liki School", "https://github.com/Joshkihiu/likischool", "#9a6b63", "Liki"],
-  ["Mama Maendeleo", "https://github.com/Joshkihiu/Mama-maendeleo-website", "#65794c", "Mama"],
-  ["Valentine", "https://github.com/Joshkihiu/Valentine", "#a34d68", "Love"],
-  ["Photoshoot", "https://github.com/Joshkihiu/koolkidphotoshoot", "#4f5372", "Kool Kid"],
-  ["Dev Portfolio", "https://github.com/Joshkihiu/devportfolio", "#35576a", "Dev"],
-  ["Tiktok Bio", "https://github.com/Joshkihiu/tiktokbio", "#7b4d61", "TikTok"],
-  ["Tetris", "https://github.com/Joshkihiu/Tetris", "#5b6686", "Tetris"],
-  ["Solar System", "https://github.com/Joshkihiu/Solar-System", "#294b78", "Space"]
+  ["Channel & Group Bio", "https://channelandgroupbiolink.netlify.app/", "#26364f", "Bio Link"],
+  ["3D Butterfly", "https://3dbuterfly.netlify.app/", "#263e50", "Butterfly"],
+  ["Joshua Kihiu", "https://joshuakihiu.netlify.app/", "#40586f", "Portfolio"],
+  ["Valentine Gift", "https://valentinegiftby.netlify.app/", "#9a5268", "Valentine"]
 ];
+
+let websiteIndex = 0;
+let websiteTouchStart = 0;
+
+function renderChromeWebsite() {
+  const [name, url, color, label] = builtWebsites[websiteIndex];
+  chromeBody.innerHTML = `
+    <article class="website-carousel">
+      <button class="website-nav website-prev" type="button" aria-label="Previous website"><i class="bi bi-chevron-left"></i></button>
+      <div class="website-preview" style="--preview:${color}">
+        <iframe src="${url}" loading="eager" title="${name} preview" tabindex="-1"></iframe>
+      </div>
+      <button class="website-nav website-next" type="button" aria-label="Next website"><i class="bi bi-chevron-right"></i></button>
+      <div class="website-caption">
+        <strong>${name}</strong>
+        <a class="website-open" href="${url}" target="_blank" rel="noopener noreferrer">Open website</a>
+        <div class="website-dots">${builtWebsites.map((_, index) => `<button class="website-dot ${index === websiteIndex ? "active" : ""}" data-index="${index}" aria-label="Show ${builtWebsites[index][0]}"></button>`).join("")}</div>
+      </div>
+    </article>`;
+
+  chromeBody.querySelector(".website-prev").addEventListener("click", () => {
+    websiteIndex = (websiteIndex - 1 + builtWebsites.length) % builtWebsites.length;
+    renderChromeWebsite();
+  });
+  chromeBody.querySelector(".website-next").addEventListener("click", () => {
+    websiteIndex = (websiteIndex + 1) % builtWebsites.length;
+    renderChromeWebsite();
+  });
+  chromeBody.querySelectorAll(".website-dot").forEach((dot) => dot.addEventListener("click", () => {
+    websiteIndex = Number(dot.dataset.index);
+    renderChromeWebsite();
+  }));
+}
+
+renderChromeWebsite();
+
+chromeBody.addEventListener("touchstart", (event) => {
+  websiteTouchStart = event.changedTouches[0].clientX;
+}, { passive: true });
+
+chromeBody.addEventListener("touchend", (event) => {
+  const distance = event.changedTouches[0].clientX - websiteTouchStart;
+  if (Math.abs(distance) < 45) return;
+  websiteIndex = distance < 0
+    ? (websiteIndex + 1) % builtWebsites.length
+    : (websiteIndex - 1 + builtWebsites.length) % builtWebsites.length;
+  renderChromeWebsite();
+}, { passive: true });
 
 function showChrome() {
   chromeWindow.hidden = false;
@@ -276,14 +331,6 @@ function showChrome() {
 function hideChrome() {
   chromeWindow.hidden = true;
 }
-
-chromeBody.innerHTML = builtWebsites.map(([name, url, color, label]) =>
-  `<a class="website-card" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${name} website">
-    <span class="website-preview" style="--preview:${color}">${label}</span>
-    <strong>${name}</strong>
-    <small>Open website</small>
-  </a>`
-).join("");
 
 async function toggleTrack() {
   if (portfolioAudio.paused) {
@@ -469,6 +516,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !terminalWindow.hidden) hideTerminal();
   if (event.key === "Escape" && !projectsWindow.hidden) hideProjects();
   if (event.key === "Escape" && !chromeWindow.hidden) hideChrome();
+  if (event.key === "Escape" && !strategyWindow.hidden) hideStrategy();
 });
 
 renderClock();
@@ -488,6 +536,7 @@ projectsBody.innerHTML = publicRepositories.map(([name]) =>
 enableWindowDragging(terminalWindow, ".terminal-topbar");
 enableWindowDragging(projectsWindow, ".projects-topbar");
 enableWindowDragging(chromeWindow, ".chrome-topbar");
+enableWindowDragging(strategyWindow, ".strategy-topbar");
 
 window.addEventListener("resize", () => {
   initializeWidgetLayout();
@@ -497,6 +546,8 @@ minimizeTerminal.addEventListener("click", hideTerminal);
 maximizeTerminal.addEventListener("click", () => toggleWindowMaximize(terminalWindow));
 minimizeProjects.addEventListener("click", hideProjects);
 maximizeProjects.addEventListener("click", () => toggleWindowMaximize(projectsWindow));
+minimizeStrategy.addEventListener("click", hideStrategy);
+maximizeStrategy.addEventListener("click", () => toggleWindowMaximize(strategyWindow));
 
 portfolioAudio.addEventListener("canplay", () => {
   playTrack.setAttribute("title", "Play track");
@@ -530,4 +581,8 @@ closeChrome.addEventListener("click", hideChrome);
 minimizeChrome.addEventListener("click", hideChrome);
 maximizeChrome.addEventListener("click", () => toggleWindowMaximize(chromeWindow));
 
-document.querySelectorAll("[data-app='chrome']").forEach((control) => control.addEventListener("click", showChrome));
+closeStrategy.addEventListener("click", hideStrategy);
+minimizeStrategy.addEventListener("click", hideStrategy);
+maximizeStrategy.addEventListener("click", () => toggleWindowMaximize(strategyWindow));
+
+document.querySelectorAll("[data-app='tradingview']").forEach((control) => control.addEventListener("click", showStrategy));

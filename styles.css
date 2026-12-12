@@ -336,6 +336,7 @@ body {
 
 .dock-linkedin { color: #0a66c2; }
 .dock-chrome { color: #4285f4; }
+.dock-trading { color: #1e73be; }
 
 .launchpad {
   position: absolute;
@@ -347,7 +348,7 @@ body {
   position: absolute;
   inset: 0;
   background: rgba(5, 11, 18, 0.42);
-  backdrop-filter: blur(8px);
+  backdrop-filter: none;
 }
 
 .launchpad-panel {
@@ -357,11 +358,12 @@ body {
   padding: 22px;
   background: rgba(15, 22, 31, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(18px);
+  backdrop-filter: none;
+  will-change: transform, opacity;
+  animation: launchpad-in 120ms ease-out;
   display: grid;
   grid-template-rows: auto 1fr;
   gap: 20px;
-  animation: launchpad-in 180ms ease-out;
 }
 
 .launchpad-search {
@@ -439,6 +441,7 @@ body {
 .launcher-video { background: #e8e6df; color: #17191d; }
 .launcher-linkedin { background: #0a66c2; color: #fff; }
 .launcher-chrome { background: linear-gradient(145deg, #4285f4 0 34%, #34a853 34% 62%, #fbbc05 62% 78%, #ea4335 78%); color: #fff; }
+.launcher-trading { background: #131722; color: #5d92ff; }
 
 .app-tile span {
   font-size: 0.74rem;
@@ -458,7 +461,8 @@ body {
 }
 
 .terminal-window,
-.projects-window {
+.projects-window,
+.strategy-window {
   position: absolute;
   overflow: hidden;
   border-radius: 12px;
@@ -488,16 +492,24 @@ body {
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
 }
 
-.terminal-window.window-maximized,
-.projects-window.window-maximized {
-  left: 0;
-  top: 34px;
-  width: 100vw;
-  height: calc(100vh - 34px - 78px);
-  transform: none;
+.strategy-window {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(920px, 82vw);
+  height: min(580px, 68vh);
+  transform: translate(-50%, -50%);
+  z-index: 45;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.48);
   border-radius: 10px;
+  background: #11151c;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
 }
 
+.terminal-window.window-maximized,
+.projects-window.window-maximized,
+.strategy-window.window-maximized,
 .chrome-window.window-maximized {
   left: 0;
   top: 34px;
@@ -507,7 +519,8 @@ body {
 }
 
 .terminal-topbar,
-.projects-topbar {
+.projects-topbar,
+.strategy-topbar {
   height: 28px;
   min-height: 28px;
   display: flex;
@@ -527,8 +540,21 @@ body {
   border-bottom: 1px solid rgba(0, 0, 0, 0.38);
 }
 
+.strategy-topbar {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(180deg, #34383f, #272b31);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.42);
+  cursor: move;
+  user-select: none;
+}
+
 .terminal-topbar p,
-.projects-topbar p {
+.projects-topbar p,
+.strategy-topbar p {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
   font-size: 0.78rem;
@@ -538,6 +564,12 @@ body {
 
 .terminal-topbar p { color: #f1f3f6; }
 .projects-topbar p { color: #34383d; }
+.strategy-topbar p {
+  margin: 0;
+  color: #f1f3f6;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
 
 .traffic-lights {
   position: absolute;
@@ -705,6 +737,47 @@ body {
   display: none;
 }
 
+.website-preview {
+  height: 140px;
+  overflow: hidden;
+  contain: strict;
+  background: var(--preview, #4f7db8);
+}
+
+.website-preview iframe {
+  position: relative;
+  z-index: 1;
+  width: 160%;
+  height: 160%;
+  border: 0;
+  transform: scale(0.625);
+  transform-origin: top left;
+  pointer-events: none;
+  background: #fff;
+}
+
+.website-card strong {
+  padding: 9px 12px 4px;
+}
+
+.website-open {
+  margin: 0 12px 10px;
+  color: #316da8;
+  text-decoration: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.website-card {
+  min-height: 196px;
+}
+
+.website-card:hover,
+.website-card:focus-within {
+  border-color: #aab6c4;
+  box-shadow: 0 8px 16px rgba(35, 42, 50, 0.10);
+}
+
 @keyframes launchpad-in {
   from { transform: scale(0.98); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
@@ -769,4 +842,20 @@ body {
 
   .chrome-address i:nth-of-type(3) { display: none; }
   .chrome-body { grid-template-columns: 1fr; }
+
+  .strategy-window {
+    left: 3vw;
+    top: 44px;
+    width: 94vw;
+    height: calc(100vh - 140px);
+    transform: none;
+  }
+
+  .website-preview {
+    width: calc(100% - 54px);
+  }
+
+  .website-nav {
+    top: 38%;
+  }
 }

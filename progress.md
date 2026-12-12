@@ -27,6 +27,10 @@
 - Terminal drag positions use the title bar's viewport offset instead of center-transform math
 - Mobile removes the calendar and adds snap/overscroll launcher scrolling
 - The audio element uses `preload=auto`, `playsinline`, and a simplified local filename
+- Launchpad now avoids expensive blur and heavy animation so app selection opens faster
+- Chrome uses the official Chrome logo in dock and Launchpad
+- Chrome browser window displays live lazy-loaded previews for Channel & Group Bio, 3D Butterfly, Joshua Kihiu, and Valentine Gift
+- Chrome title-bar controls are isolated above preview iframes
 
 ## Remaining Visual Work
 - Verify Terminal and Projects at the user's actual viewport sizes
@@ -42,3 +46,9 @@
 - Chrome app opens a macOS-style website browser with named previews and forward links
 - Website names are shown without raw URLs, keeping the interface clean
 - Opening or dragging a window now raises it above Terminal and Projects using window stacking
+
+## TradingView Integration
+- Added TradingView app with native traffic-light controls
+- TradingView opens `tradescreenshot.png` inside a draggable strategy window
+- Chrome now displays one live website at a time in a compact macOS browser window
+- Website previews support swipe navigation, arrows, and dot navigation to reduce memory use
