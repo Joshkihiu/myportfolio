@@ -587,3 +587,27 @@ maximizeStrategy.addEventListener("click", () => toggleWindowMaximize(strategyWi
 
 document.querySelectorAll("[data-app='tradingview']").forEach((control) => control.addEventListener("click", showStrategy));
 document.querySelectorAll("[data-app='chrome']").forEach((control) => control.addEventListener("click", showChrome));
+
+async function finishMacBoot() {
+  const bootStarted = performance.now();
+  const wallpaper = new Image();
+  wallpaper.src = "Balcony-ja.png";
+
+  await Promise.all([
+    document.fonts.ready,
+    Promise.race([
+      wallpaper.decode().catch(() => {}),
+      new Promise((resolve) => window.setTimeout(resolve, 3000)),
+    ]),
+  ]);
+
+  const elapsed = performance.now() - bootStarted;
+  if (elapsed < 900) {
+    await new Promise((resolve) => window.setTimeout(resolve, 900 - elapsed));
+  }
+
+  document.body.classList.remove("booting");
+  document.body.classList.add("ready");
+}
+
+finishMacBoot();

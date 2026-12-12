@@ -59,3 +59,8 @@
 - Chrome is a compact 620×430 macOS browser window
 - It shows one live website preview at a time with arrows, dots, and swipe navigation
 - Removed the large website grid and internal scrollbar-heavy presentation
+
+## Asset Preload and Loading Veil
+- Added macOS-style loading screen to cover first-paint font and wallpaper shifts
+- Preloads Balcony-ja.png and the PunkKid/Rafika local fonts
+- Desktop reveals only after fonts and wallpaper finish loading, with a short minimum boot display

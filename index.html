@@ -8,8 +8,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" as="image" href="Balcony-ja.png" />
+    <link rel="preload" as="font" href="Fonts/font1/Rafika.otf" type="font/otf" crossorigin />
+    <link rel="preload" as="font" href="Fonts/font2/punk-kid/Punk%20Kid/punk%20kid.ttf" type="font/ttf" crossorigin />
   </head>
-  <body>
+  <body class="booting">
+    <div class="macos-booter" id="macosBooter" role="status" aria-label="Loading portfolio">
+      <i class="bi bi-apple boot-apple" aria-hidden="true"></i>
+      <div class="boot-progress"><span></span></div>
+    </div>
     <main class="scene">
       <section class="mac-window" aria-label="macOS style portfolio desktop">
         <header class="menu-bar">

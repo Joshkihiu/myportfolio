@@ -41,6 +41,52 @@ body {
   overflow: hidden;
 }
 
+.macos-booter {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 28px;
+  background: #05070a;
+  transition: opacity 500ms ease, visibility 500ms ease;
+}
+
+.boot-apple {
+  color: #f7f8fa;
+  font-size: 5.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 18px rgba(255, 255, 255, 0.08));
+}
+
+.boot-progress {
+  width: 210px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.boot-progress span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: #f4f6f8;
+  animation: macos-loading 1.1s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+body.ready .scene {
+  opacity: 1;
+}
+
+body.ready .macos-booter {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .scene,
 .mac-window {
   width: 100vw;
@@ -896,6 +942,12 @@ body {
 @keyframes launchpad-in {
   from { transform: scale(0.98); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes macos-loading {
+  0% { transform: translateX(-110%); }
+  55% { width: 58%; }
+  100% { transform: translateX(310%); }
 }
 
 @media (max-width: 1080px) {
