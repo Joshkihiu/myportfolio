@@ -20,6 +20,7 @@
 - Future work: a real filesystem backend and WebAssembly/native shell bridge would allow unrestricted real command execution
 - Terminal input now has a fully transparent native appearance with green monospace text and a green caret
 - Typed terminal text remains visible before Enter and command history works with ArrowUp/ArrowDown
+- Terminal output uses two desktop columns with alternating cyan/green output colors
 
 ## Recent Fixes
 - Opening Launchpad closes Terminal and Projects so windows cannot overlap
@@ -35,6 +36,9 @@
 - Chrome listener is active for dock and Launchpad and opens one website preview at a time
 - Chrome supports arrows and dots; swipe navigation remains enabled
 - Strategy screenshot uses full contain fit inside the TradingView window
+- Added After Effects and CapCut TikTok links to koolkid_mcool
+- Added Email and WhatsApp Launchpad apps
+- Launchpad touch states no longer show a dull blue mobile selection tint
 
 ## Remaining Visual Work
 - Verify Terminal and Projects at the user's actual viewport sizes

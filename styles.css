@@ -663,6 +663,22 @@ body.ready .macos-booter {
   font-size: 0.88rem;
   line-height: 1.42;
   color: #d8ffd7;
+  column-count: 2;
+  column-gap: 28px;
+  column-rule: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terminal-output > div {
+  break-inside: avoid;
+  margin-bottom: 3px;
+}
+
+.terminal-output > div:nth-child(odd) {
+  color: #86bfff;
+}
+
+.terminal-output > div:nth-child(even) {
+  color: #a6e9bd;
 }
 
 .terminal-input-row {
@@ -1063,6 +1079,10 @@ body.ready .macos-booter {
 
   .menu-cv span {
     white-space: nowrap;
+  }
+
+  .terminal-output {
+    column-count: 1;
   }
 }
 @media (min-width: 1081px) {
