@@ -77,3 +77,6 @@
 - Mobile dock is fixed at the safe bottom edge and remains horizontally scrollable without being clipped
 - Desktop dock uses absolute bottom positioning and overflow remains visible for hover magnification
 - Mobile clock is centered above Welcome without a card; desktop clock remains unchanged
+
+## Dock Cleanup
+- Removed individual dock-item card backgrounds and borders; icons now sit directly on the macOS dock bar
