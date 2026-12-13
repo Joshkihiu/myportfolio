@@ -80,3 +80,6 @@
 
 ## Dock Cleanup
 - Removed individual dock-item card backgrounds and borders; icons now sit directly on the macOS dock bar
+- Mobile dock apps now magnify beneath touch/swipe input like macOS
+- Top bar uses compact `Download CV →` text on mobile
+- Dock and Launchpad order swaps LinkedIn/Figma and Chrome/Android Studio

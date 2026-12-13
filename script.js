@@ -420,21 +420,38 @@ function enableWidgetDragging() {
   });
 }
 
+function magnifyDockAt(clientX) {
+  dockItems.forEach((item) => {
+    const rect = item.getBoundingClientRect();
+    const center = rect.left + rect.width / 2;
+    const distance = Math.abs(clientX - center);
+    const scale = window.innerWidth < 1080
+      ? Math.max(1, 1.28 - distance / 180)
+      : Math.max(1, 1.65 - distance / 90);
+    item.style.transform = `scale(${scale.toFixed(2)})`;
+  });
+}
+
 function attachDockMagnify() {
   dock.addEventListener("mousemove", (event) => {
-    dockItems.forEach((item) => {
-      const rect = item.getBoundingClientRect();
-      const center = rect.left + rect.width / 2;
-      const distance = Math.abs(event.clientX - center);
-      const scale = Math.max(1, 1.65 - distance / 90);
-      item.style.transform = `scale(${scale.toFixed(2)})`;
-    });
+    if (event.pointerType === "touch") return;
+    magnifyDockAt(event.clientX);
+  });
+
+  dock.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") magnifyDockAt(event.clientX);
+  });
+
+  dock.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch") magnifyDockAt(event.clientX);
+  });
+
+  dock.addEventListener("pointerup", () => {
+    dockItems.forEach((item) => { item.style.transform = "scale(1)"; });
   });
 
   dock.addEventListener("mouseleave", () => {
-    dockItems.forEach((item) => {
-      item.style.transform = "scale(1)";
-    });
+    dockItems.forEach((item) => { item.style.transform = "scale(1)"; });
   });
 }
 

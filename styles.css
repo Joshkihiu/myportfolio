@@ -1054,6 +1054,16 @@ body.ready .macos-booter {
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
   }
+
+  .menu-cv {
+    max-width: 112px;
+    gap: 4px;
+    font-size: 0.68rem;
+  }
+
+  .menu-cv span {
+    white-space: nowrap;
+  }
 }
 @media (min-width: 1081px) {
   .dock {
